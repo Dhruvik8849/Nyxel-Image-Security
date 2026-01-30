@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Nyxel Image</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* Small inline tweaks to make tabs work with your existing CSS */
+        .tab-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            background: rgba(0,0,0,0.3);
+            color: white;
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .tab-btn.active {
+            background: #00eaff;
+            color: black;
+            box-shadow: 0 0 10px #00eaff;
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="container-card">
+        <h1 class="title">Secure Nyxel Image</h1>
+
+        <div class="tab-buttons">
+            <button class="tab-btn active" onclick="showTab('encrypt')">Encrypt</button>
+            <button class="tab-btn" onclick="showTab('decrypt')">Decrypt</button>
+        </div>
+
+        <div id="encrypt-section">
+            <form id="encrypt-form" enctype="multipart/form-data">
+                <div class="input-box">
+                    <label>Upload Image (.png)</label>
+                    <input type="file" id="enc-file" name="file" accept=".png">
+                </div>
+
+                <div class="input-box">
+                    <label>Password 1</label>
+                    <input type="password" id="enc-pass1" name="pass1" placeholder="Enter password 1">
+                </div>
+
+                <div class="input-box">
+                    <label>Password 2</label>
+                    <input type="password" id="enc-pass2" name="pass2" placeholder="Enter password 2">
+                </div>
+
+                <button type="button" id="enc-submit" class="btn-calc" onclick="processEncrypt()">Generate File</button>
+            </form>
+
+            <div id="enc-result" class="result-area hidden">
+                <p>✅ File Generated!</p>
+                <a id="enc-download" href="#" class="download-link" download="secure_data.txt">Download Text File</a>
+            </div>
+        </div>
+
+        <div id="decrypt-section" class="hidden">
+            <form id="decrypt-form" enctype="multipart/form-data">
+                <div class="input-box">
+                    <label>Upload File (.txt)</label>
+                    <input type="file" id="dec-file" name="file" accept=".txt">
+                </div>
+
+                <div class="input-box">
+                    <label>Password 1</label>
+                    <input type="password" id="dec-pass1" name="pass1" placeholder="Enter password 1">
+                </div>
+
+                <div class="input-box">
+                    <label>Password 2</label>
+                    <input type="password" id="dec-pass2" name="pass2" placeholder="Enter password 2">
+                </div>
+
+                <button type="button" id="dec-submit" class="btn-clear" onclick="processDecrypt()">Restore Image</button>
+            </form>
+
+            <div id="dec-result" class="result-area hidden">
+                <p>✅ Image Restored!</p>
+                <img id="restored-image" src="" alt="Restored Image">
+                <a id="dec-download" href="#" class="download-link" download="restored_image.png">Download Image</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
